@@ -16,10 +16,17 @@ import keras
 import numpy as np
 import pandas as pd
 
-from common import SensorInputError, reconstruction_error, validate_record
+from common import FEATURES, NORMAL_RANGES, SensorInputError, reconstruction_error, validate_record
 
 HERE = Path(__file__).resolve().parent
-
+def out_of_range(values):
+    """Normal aralığın dışındaki sensörlerin adlarını döndürür."""
+    names = []
+    for name, value in zip(FEATURES, values):
+        low, high = NORMAL_RANGES[name]
+        if value < low or value > high:
+            names.append(name)
+    return names
 
 class AnomalyDetector:
     def __init__(self, folder=HERE):
@@ -40,9 +47,11 @@ class AnomalyDetector:
             except SensorInputError as exc:
                 results.append({"status": "hata", "message": str(exc)})
         if rows:
-            errors = reconstruction_error(self.model, self.scaler.transform(np.array(rows)))
-            for i, e in zip(valid, errors):
-                results[i] = {"status": "anomali" if e > self.threshold else "normal", "error": float(e)}
+            errors = reconstruction_error(self.model,
+        self.scaler.transform(np.array(rows)))
+            for i, e, values in zip(valid, errors, rows):
+                results[i] = {"status": "anomali" if e > self.threshold else "normal", "error": float(e),
+                              "warning": out_of_range(values)}
         return results
 
 

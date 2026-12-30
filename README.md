@@ -64,7 +64,9 @@ Tüm test kümesindeki MSE/MAE ve son epoch kayıpları `results.csv` içindedir
 
 ### Bilinen sınırlama: basınç kaçağı
 
-Seçilen model aşırı ısınmanın 38/38'ini, mekanik titreşimin 38/38'ini, aşırı yükün 37/37'sini yakalar; **basınç kaçağının ise 0/37'sini**. Olası neden: bu veri setinde basınç diğer sensörlerden bağımsızdır, üç nöronlu bottleneck onu doğrudan taşıyabilir ve düşük basıncı da düşük hatayla yeniden üretir. Kaçan 37 anomalinin tamamı bu gruptandır. Gerçek kullanımda modele sensör başına aralık denetimi eklenmelidir.
+Seçilen model aşırı ısınmanın 38/38'ini, mekanik titreşimin 38/38'ini, aşırı yükün 37/37'sini yakalar; **basınç kaçağının ise 0/37'sini**. Olası neden: bu veri setinde basınç diğer sensörlerden bağımsızdır, üç nöronlu bottleneck onu doğrudan taşıyabilir ve düşük basıncı da düşük hatayla yeniden üretir. Kaçan 37 anomalinin tamamı bu gruptandır.
+
+Bu nedenle `predict.py`, modelin kararından (`status`) ayrı bir `warning` alanı döndürür; alan, normal aralığın dışındaki sensörleri listeler. 37 basınç kaçağının tamamı bu uyarıyı alır, 1.500 normal kaydın hiçbiri almaz. Normal kayıtlar zaten bu aralıklarda üretildiği için gerçek veride sonuç bu kadar iyi olmayabilir. Yukarıdaki tablodaki ölçütler yalnızca modele aittir, uyarıyı içermez.
 
 ## Doğrulama testleri
 

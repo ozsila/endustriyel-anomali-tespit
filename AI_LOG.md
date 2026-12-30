@@ -1,6 +1,6 @@
 # Yapay Zekâ Kullanım Günlüğü
 
-Araç: Claude Code (Claude Opus 5.6). **Koddaki, README'deki ve bu dosyadaki metnin tamamı yapay zekâ tarafından üretilmiştir.**
+Araç: Claude Code (Claude Opus 5.6). **Projenin ilk sürümünün tamamı (kod, README ve bu dosya) yapay zekâ tarafından üretilmiştir.** Sonradan eklenen aralık uyarısı en alttaki bölümde açıklanmıştır.
 
 ## Karşılaşılan sorunlar ve düzenlemeler (yapay zekâ tarafından)
 
@@ -17,4 +17,9 @@ Araç: Claude Code (Claude Opus 5.6). **Koddaki, README'deki ve bu dosyadaki met
 
 ## Öğrencinin düzenlemeleri
 
-_Henüz yok. Öğrenci kendi yaptığı değişiklikleri, karşılaştığı sorunları ve kontrollerini buraya yazmalıdır._
+- **Ele aldığım sorun:** Seçilen model (Huber) 37 basınç kaçağı arızasının hiçbirini yakalamıyordu (0/37). Model düşük basıncı da düşük hatayla yeniden ürettiği için bu kayıtlar eşiğin altında kalıyordu.
+- **Yaptığım değişiklik:** `predict.py` dosyasına `out_of_range` fonksiyonunu ekledim. Bu fonksiyon normal aralığın dışındaki sensörleri buluyor ve sonuca `warning` alanı olarak yazılıyor. Modelin kararını (`status`) değiştirmedim.
+- **Yapay zekâdan aldığım yardım:** Sorunu ve çözüm yolunu Claude Code gösterdi. Fonksiyonun iskeletini ve boş bırakılan ifadelerin cevaplarını da o verdi. Ben kodu dosyada ilgili yerlere ekledim, boşlukları doldurdum ve girintiyi düzelttim. Bu bölümün taslağını da Claude Code hazırladı.
+- **Karşılaştığım sorun:** `for` satırını fazla içeriden başlatmıştım. Claude Code bunun `IndentationError` vereceğini söyledi, satırı üstündeki `errors` satırıyla aynı hizaya getirerek düzelttim.
+- **Nasıl doğruladım:** Kontrolleri Claude Code çalıştırdı: 10 testin tamamı geçti, 37 basınç kaçağının 37'si uyarı aldı, 1.500 normal kaydın hiçbiri uyarı almadı. Veri sentetik olduğu ve normal kayıtlar bu aralıklarda üretildiği için gerçek veride sonuç bu kadar iyi olmayabilir.
+- **Öğrendiğim şey:** Kod dili kullanırken satır başlarına dikkat etmem gerektiğini, girinti çıkıntının kodlamadaki önemini anladım. Aralık kuralı tek bir sensörün sınır dışına çıkmasını yakalar. Model ise her değer kendi aralığındayken sensörler arasındaki ilişkinin bozulmasını yakalayabilir. Bu yüzden birbirlerini tamamlarlar.
